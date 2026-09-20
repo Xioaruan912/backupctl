@@ -7,8 +7,13 @@
 
 ## [未发布]
 
+## [2.1.1] - 2026-09-16
+
 ### 修复
 
+- 交互菜单执行操作后输出被立即清屏：现在每个操作后显示「按回车返回菜单...」，
+  等用户确认后再清屏重绘，`status` / `check` / `logs` / `run` 等结果都能看清。
+- 无效选择不再瞬间被清屏。
 - `backupctl run --project <id>` 参数解析错误（把项目 ID 当成未知参数）。
 - 单项目备份不再更新 `last-success`、不执行历史清理、远端标记为 `RUN_PARTIAL`
   而不是 `RUN_COMPLETE`（状态显示为 `PROJECT_ONLY`）。
@@ -79,6 +84,7 @@
 - `tar --one-file-system` 与 `du -x`，避免跨越文件系统。
 - 默认拒绝符号链接来源。
 
-[未发布]: https://github.com/Xioaruan912/backupctl/compare/v2.1.0...HEAD
+[未发布]: https://github.com/Xioaruan912/backupctl/compare/v2.1.1...HEAD
+[2.1.1]: https://github.com/Xioaruan912/backupctl/releases/tag/v2.1.1
 [2.1.0]: https://github.com/Xioaruan912/backupctl/releases/tag/v2.1.0
 [2.0.0]: https://github.com/Xioaruan912/backupctl/releases/tag/v2.0.0

@@ -14,7 +14,7 @@ set -Eeuo pipefail
 # -----------------------------------------------------------------------------
 # 版本 / 常量
 # -----------------------------------------------------------------------------
-readonly BACKUP_MANAGER_VERSION="2.1.0"
+readonly BACKUP_MANAGER_VERSION="2.1.1"
 readonly MANIFEST_FORMAT_VERSION="2"
 readonly BACKUP_MANAGER_NAME="Backup Manager"
 
@@ -94,6 +94,14 @@ ui_reset() {
     if [[ -t 1 && "${BM_NO_CLEAR:-0}" != "1" ]]; then
         clear 2>/dev/null || printf '\033[2J\033[H'
     fi
+}
+
+# 操作完成后暂停, 让用户看清输出再返回菜单 (仅交互终端)
+ui_pause() {
+    [[ "${BM_NO_CLEAR:-0}" == "1" ]] && return 0
+    [[ -t 0 && -t 1 ]] || return 0
+    printf '\n'
+    read -r -p '按回车返回菜单... ' _dummy || true
 }
 
 # -----------------------------------------------------------------------------
@@ -3145,11 +3153,12 @@ restore_menu() {
         printf '0. 返回\n'
         local c; read -r -p '请选择: ' c || return 0
         case "$c" in
-            1) _restore_pick_local ;;
-            2) _restore_pick_remote ;;
-            3) ls -1 "$RESTORE_HISTORY_DIR" 2>/dev/null || true ;;
-            4) restore_rollback_last || true ;;
+            1) _restore_pick_local; ui_pause ;;
+            2) _restore_pick_remote; ui_pause ;;
+            3) ls -1 "$RESTORE_HISTORY_DIR" 2>/dev/null || true; ui_pause ;;
+            4) restore_rollback_last || true; ui_pause ;;
             0) return 0 ;;
+            *) printf '无效选择\n'; sleep 1 ;;
         esac
     done
 }
@@ -3364,12 +3373,13 @@ schedule_menu() {
         printf '0. 返回\n'
         local c; read -r -p '请选择: ' c || return 0
         case "$c" in
-            1) _schedule_install ;;
-            2) _schedule_modify ;;
-            3) _schedule_status ;;
-            4) _schedule_run_now ;;
-            5) _schedule_remove ;;
+            1) _schedule_install; ui_pause ;;
+            2) _schedule_modify; ui_pause ;;
+            3) _schedule_status; ui_pause ;;
+            4) _schedule_run_now; ui_pause ;;
+            5) _schedule_remove; ui_pause ;;
             0) return 0 ;;
+            *) printf '无效选择\n'; sleep 1 ;;
         esac
     done
 }
@@ -3974,17 +3984,17 @@ main_menu() {
         printf '0. 退出\n\n'
         local c; read -r -p '请选择: ' c || return 0
         case "$c" in
-            1) cmd_run --interactive || true ;;
-            2) _menu_run_project ;;
-            3) cmd_status || true ;;
+            1) cmd_run --interactive || true; ui_pause ;;
+            2) _menu_run_project; ui_pause ;;
+            3) cmd_status || true; ui_pause ;;
             4) project_menu || true ;;
             5) restore_menu || true ;;
             6) remote_menu || true ;;
             7) schedule_menu || true ;;
-            8) cmd_logs 60 || true ;;
-            9) cmd_check || true ;;
+            8) cmd_logs 60 || true; ui_pause ;;
+            9) cmd_check || true; ui_pause ;;
             0) return 0 ;;
-            *) printf '无效选择\n' ;;
+            *) printf '无效选择\n'; sleep 1 ;;
         esac
     done
 }
@@ -4005,15 +4015,16 @@ project_menu() {
         printf '6. 删除项目\n7. 管理 exclude\n8. 管理 protect\n0. 返回\n'
         local c; read -r -p '请选择: ' c || return 0
         case "$c" in
-            1) _project_list ;;
-            2) _project_add ;;
-            3) _project_edit ;;
-            4) _project_toggle "" true ;;
-            5) _project_toggle "" false ;;
-            6) _project_remove ;;
-            7) _project_pathlist "exclude" ;;
-            8) _project_pathlist "protect" ;;
+            1) _project_list; ui_pause ;;
+            2) _project_add; ui_pause ;;
+            3) _project_edit; ui_pause ;;
+            4) _project_toggle "" true; ui_pause ;;
+            5) _project_toggle "" false; ui_pause ;;
+            6) _project_remove; ui_pause ;;
+            7) _project_pathlist "exclude"; ui_pause ;;
+            8) _project_pathlist "protect"; ui_pause ;;
             0) return 0 ;;
+            *) printf '无效选择\n'; sleep 1 ;;
         esac
     done
 }
@@ -4025,13 +4036,14 @@ remote_menu() {
         printf '1. 查看容量\n2. 测试连接\n3. 查看备份日期/run\n4. 校验指定 run\n5. 预览清理\n6. 清理过期 legacy 备份\n0. 返回\n'
         local c; read -r -p '请选择: ' c || return 0
         case "$c" in
-            1) cmd_remote status ;;
-            2) cmd_remote status ;;
-            3) cmd_remote list ;;
-            4) read -r -p 'date (YYYY-MM-DD): ' d || continue; read -r -p 'run_id: ' r || continue; cmd_remote verify --date "$d" --run "$r" ;;
-            5) _remote_preview_cleanup ;;
-            6) cmd_remote purge --legacy-expired ;;
+            1) cmd_remote status; ui_pause ;;
+            2) cmd_remote status; ui_pause ;;
+            3) cmd_remote list; ui_pause ;;
+            4) read -r -p 'date (YYYY-MM-DD): ' d || continue; read -r -p 'run_id: ' r || continue; cmd_remote verify --date "$d" --run "$r"; ui_pause ;;
+            5) _remote_preview_cleanup; ui_pause ;;
+            6) cmd_remote purge --legacy-expired; ui_pause ;;
             0) return 0 ;;
+            *) printf '无效选择\n'; sleep 1 ;;
         esac
     done
 }
