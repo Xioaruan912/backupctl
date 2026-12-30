@@ -1,0 +1,21 @@
+.overview-focus { max-width:1200px; margin:0 auto; }
+.focus-heading { display:flex; align-items:center; justify-content:space-between; gap:20px; margin-bottom:28px; }
+.focus-heading h1 { font-size:32px; font-weight:600; letter-spacing:-.8px; }
+.focus-heading .fui-Button { font-size:16px; color:var(--text-secondary); gap:12px; }
+.focus-result { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); align-items:center; min-height:370px; gap:24px; padding:32px 36px; background:var(--surface); border:1px solid var(--border); border-radius:18px; overflow:hidden; }
+.focus-result-copy { min-width:0; }
+.focus-status { display:flex; align-items:center; gap:9px; font-size:16px; color:var(--text-secondary); }
+.focus-status.is-healthy { color:var(--accent); }.focus-status.is-healthy .connection-dot { background:var(--accent); }
+.focus-result h2 { font-size:clamp(30px,3vw,42px); line-height:1.35; font-weight:600; letter-spacing:-1px; margin:20px 0 18px; text-wrap:balance; }
+.focus-result p { color:var(--text-secondary); font-size:17px; line-height:1.8; }
+.focus-result p.focus-sync { margin-top:8px; }
+.focus-result-actions { display:flex; align-items:center; gap:18px; flex-wrap:wrap; margin-top:28px; }
+.focus-result-actions .fui-Button { font-size:17px; gap:10px; min-height:46px; }
+.focus-extra { margin-top:18px; color:var(--text-muted); font-size:16px; }.focus-extra summary { cursor:pointer; width:fit-content; padding:5px 0; }.focus-extra[open] > .fui-Button { display:inline-flex; margin-top:8px; }
+.focus-result-art { min-width:0; }.focus-result-art .sv-intro, .focus-result-art .sv-description { display:none; }.focus-result-art .sv-summary { margin-top:0; }.focus-result-art .sv-summary-data strong { font-size:24px; }.focus-result-art .sv-summary-data > span { font-size:16px; }
+.focus-destinations { margin-top:24px; }.focus-destinations > button { display:flex; align-items:center; gap:20px; width:100%; text-align:left; padding:20px 8px; border:0; border-bottom:1px solid var(--border); background:transparent; transition:background .2s, padding .3s var(--ease); }.focus-destinations > button:hover { background:var(--accent-soft); padding-left:16px; }.focus-destinations > button > svg { color:var(--accent); }.focus-destinations > button > svg:last-child { margin-left:auto; color:var(--text-secondary); }.focus-destinations strong { display:block; font-size:20px; font-weight:550; }.focus-destinations span > span { display:block; font-size:16px; color:var(--text-secondary); margin-top:4px; }
+@media(max-width:1000px) { .focus-result { padding:26px; grid-template-columns:minmax(0,1fr) minmax(0,.8fr); gap:12px; } }
+@media(max-width:760px) { .focus-heading { margin-bottom:20px; align-items:flex-start; }.focus-heading h1 { font-size:28px; }.focus-heading .fui-Button { max-width:150px; font-size:15px; }.focus-result { grid-template-columns:1fr; padding:24px; gap:16px; }.focus-result h2 { font-size:30px; }.focus-result-art { max-width:400px; width:100%; margin:auto; }.focus-result-art .sv-stage { height:190px; }.focus-destinations > button { gap:14px; padding:18px 0; }.focus-destinations span > span { font-size:16px; } }
+/* Keep the sculpture within the same compact result area. */
+.focus-result-art .sv-vault { padding:0; }.focus-result-art .sv-heading { display:none; }.focus-result-art .sv-stage { height:260px; }.focus-result-art .sv-rig { top:90px; scale:.84; }
+@media(max-width:760px) { .focus-result-art .sv-stage { height:220px; }.focus-result-art .sv-rig { top:72px; scale:.74; } }

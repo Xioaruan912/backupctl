@@ -1,0 +1,13 @@
+[Unit]
+OnFailure=backup-manager-autofix.service
+Description=Backup Manager
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/backupctl run --automatic
+UMask=0077
+Nice=10
+IOSchedulingClass=best-effort
+IOSchedulingPriority=7

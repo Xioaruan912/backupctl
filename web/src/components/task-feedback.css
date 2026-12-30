@@ -1,0 +1,50 @@
+.tf-timeline { list-style: none; padding: 0; margin: 0; }
+.tf-event { display: grid; grid-template-columns: 42px minmax(0,1fr); gap: 18px; position: relative; padding: 23px 0; }
+.tf-event:not(:last-child)::before { content:''; position:absolute; left:20px; top:55px; bottom:-22px; width:1px; background:var(--border); }
+.tf-event-symbol { position:relative; z-index:1; display:grid; place-items:center; width:42px; height:42px; background:var(--surface); color:var(--text-secondary); border:1px solid var(--border); border-radius:50%; }
+.tf-ok .tf-event-symbol { color:var(--accent); background:var(--accent-soft); border-color:var(--accent-border); }
+.tf-error .tf-event-symbol { color:var(--danger); background:var(--danger-soft); border-color:var(--danger); }
+.tf-warn .tf-event-symbol { color:var(--warning); background:var(--warning-soft); border-color:var(--warning); }
+.tf-event-meta { display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; color:var(--text-muted); font-size:14px; line-height:1.6; }
+.tf-event-meta time { font-variant-numeric:tabular-nums; }
+.tf-event h3 { font-size:19px; line-height:1.6; font-weight:550; margin-top:6px; overflow-wrap:anywhere; }
+.tf-event p { font-size:16px; color:var(--text-secondary); line-height:1.8; margin-top:7px; overflow-wrap:anywhere; }
+.tf-event-details { margin-top:8px; font-size:14px; color:var(--text-muted); }
+.tf-event-details summary { display:flex; align-items:center; gap:8px; cursor:pointer; width:fit-content; padding:6px 0; }
+.tf-event-details summary:hover { color:var(--accent); }
+.tf-event-details pre { font-size:14px; line-height:1.8; white-space:pre-wrap; overflow-wrap:anywhere; padding:13px; margin:8px 0 0; border:1px solid var(--border); border-radius:8px; background:var(--field); }
+.tf-job-result { display:flex; gap:18px; align-items:center; padding:24px; border:1px solid var(--border); border-radius:16px; background:var(--surface-raised); }
+.tf-job-result h2 { font-size:28px; line-height:1.4; }
+.tf-job-result p { font-size:18px; line-height:1.7; margin-top:6px; color:var(--text-secondary); }
+.tf-job-symbol { display:grid; place-items:center; width:52px; height:52px; flex-shrink:0; color:var(--accent); }
+.tf-job-result.failed .tf-job-symbol { color:var(--warning); }
+.tf-job-facts { display:flex; flex-wrap:wrap; gap:13px 24px; font-size:15px; color:var(--text-secondary); margin:22px 0 8px; }
+.tf-job-facts > span { display:flex; align-items:center; gap:8px; }
+.tf-warning { color:var(--warning); }
+.tf-running-note, .tf-awaiting { color:var(--text-secondary); font-size:16px; padding:20px 0; line-height:1.8; }
+.tf-raw { margin-top:24px; border-top:1px solid var(--border); padding-top:20px; color:var(--text-secondary); font-size:16px; }
+.tf-raw > summary { cursor:pointer; display:flex; align-items:center; gap:10px; min-height:44px; }
+.tf-raw > code { display:block; margin:16px 0; }
+.tf-raw > p { font-size:15px; margin:16px 0; }
+.tf-raw > pre { margin:16px 0 0; padding:18px; background:var(--field); border:1px solid var(--border); border-radius:10px; white-space:pre-wrap; overflow-wrap:anywhere; max-height:500px; overflow:auto; font-size:14px; line-height:1.9; }
+.tf-log-picker { display:flex; gap:20px; justify-content:space-between; align-items:center; padding-bottom:24px; border-bottom:1px solid var(--border); }
+.tf-log-picker .fui-Select { max-width:420px; }.tf-log-picker select { min-height:48px; font-size:17px; }
+.tf-log-picker > span { font-size:15px; color:var(--text-secondary); white-space:nowrap; }
+.tf-log-summary { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr); padding:28px 0; gap:25px; }
+.tf-log-summary > div { display:flex; flex-direction:column; gap:10px; }
+.tf-log-summary > div > span { font-size:15px; color:var(--text-secondary); }
+.tf-log-summary strong { font-size:20px; font-weight:500; line-height:1.6; }
+.tf-log-filters { display:flex; flex-wrap:wrap; gap:14px; align-items:center; margin:4px 0 20px; }
+.tf-log-filters .fui-Input { flex:1 1 280px; min-height:48px; font-size:17px; }.tf-log-filters .fui-Select { width:auto; min-width:190px; }.tf-log-filters select { min-height:48px; font-size:16px; }
+.tf-log-filters > span { font-size:15px; color:var(--text-muted); }
+.tf-log-content { padding:4px 26px; background:var(--surface); border:1px solid var(--border); border-radius:16px; }
+.detail-surface.snapshot-detail-surface.fui-DialogSurface, .detail-surface.job-detail-surface.fui-DialogSurface { inset:50% auto auto 50%; transform:translate(-50%,-50%); width:min(1280px,calc(100vw - 48px)); max-width:none; height:min(900px,calc(100dvh - 48px)); padding:24px; border:1px solid var(--border); border-radius:18px; overflow:hidden; }
+.detail-surface.job-detail-surface.fui-DialogSurface { width:min(900px,calc(100vw - 48px)); }
+.snapshot-detail-surface .detail-panel-content, .job-detail-surface .detail-panel-content { height:100%; }
+.snapshot-detail-surface .fui-DialogBody, .job-detail-surface .fui-DialogBody { display:flex; flex-direction:column; height:100%; min-height:0; gap:20px; }
+.snapshot-detail-surface .fui-DialogContent, .job-detail-surface .fui-DialogContent { min-height:0; overflow:auto; flex:1; }
+.snapshot-detail-surface .be-explorer { min-height:100%; border:0; }
+@media (max-width:760px) { .tf-log-summary { grid-template-columns:1fr 1fr;gap:20px; }.tf-log-summary > div:first-child { grid-column:1/-1; }.tf-log-picker { flex-wrap:wrap; }.tf-log-content { padding:4px 16px; }.tf-event { grid-template-columns:34px minmax(0,1fr);gap:12px; }.tf-event-symbol { width:34px;height:34px; }.tf-event:not(:last-child)::before { left:16px;top:50px; }.tf-event h3 { font-size:18px; }.tf-event p { font-size:16px; }.tf-job-result { padding:18px;gap:12px; }.tf-job-result h2 { font-size:23px; }.tf-job-result p { font-size:17px; }.detail-surface.snapshot-detail-surface.fui-DialogSurface, .detail-surface.job-detail-surface.fui-DialogSurface { width:calc(100vw - 20px); height:calc(100dvh - 20px);padding:16px;border-radius:12px; } }
+.snapshot-detail-surface .fui-DialogBody, .job-detail-surface .fui-DialogBody { position: relative; }
+.snapshot-detail-surface .fui-DialogTitle, .job-detail-surface .fui-DialogTitle { padding-right: 52px; flex-shrink: 0; }
+.snapshot-detail-surface .fui-DialogTitle__action, .job-detail-surface .fui-DialogTitle__action { position: absolute; top: 0; right: 0; }

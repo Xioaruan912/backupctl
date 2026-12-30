@@ -1,0 +1,1 @@
+import{D as e}from"./common-CjI74hQo.js";var t=(t,n,r)=>e(n.as??t,n,r);export{t};

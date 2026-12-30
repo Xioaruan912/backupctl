@@ -1,0 +1,10 @@
+[Unit]
+Description=Backup Manager Daily Timer
+
+[Timer]
+OnCalendar=*-*-* 03:30:00
+Persistent=true
+Unit=backup-manager.service
+
+[Install]
+WantedBy=timers.target

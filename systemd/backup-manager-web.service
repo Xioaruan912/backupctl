@@ -1,0 +1,19 @@
+[Unit]
+Description=Backup Manager Go Web Console
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/root/backup-manager
+Environment=BACKUP_MANAGER_ROOT=/root/backup-manager
+Environment=BACKUP_WEB_PUBLIC_HOST=backup.example.com
+ExecStart=/root/backup-manager/bin/backupctl web --port 8787 --no-open
+Restart=on-failure
+RestartSec=3
+KillSignal=SIGTERM
+TimeoutStopSec=120
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

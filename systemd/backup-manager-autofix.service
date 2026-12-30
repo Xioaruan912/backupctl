@@ -1,0 +1,12 @@
+[Unit]
+Description=Backup Manager Codex Autofix
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/root/backup-manager
+EnvironmentFile=/root/backup-manager/.codex-autofix.env
+ExecStart=/root/backup-manager/scripts/codex-autofix.sh
+UMask=0077
+TimeoutStartSec=720

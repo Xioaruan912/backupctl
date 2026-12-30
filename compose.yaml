@@ -1,0 +1,29 @@
+services:
+  backup-manager:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${BACKUP_WEB_PORT:-8787}:8787"
+    environment:
+      BACKUP_MANAGER_ROOT: /data/config
+      BACKUP_MANAGER_BACKUP_DIR: /data/backups
+      BACKUP_MANAGER_SCHEDULE_BACKEND: internal
+      BACKUP_WEB_TOKEN: "${BACKUP_WEB_TOKEN:?请先设置 BACKUP_WEB_TOKEN 访问令牌}"
+      RCLONE_CONFIG: /data/rclone/rclone.conf
+      TZ: "${TZ:-Etc/UTC}"
+    volumes:
+      - config:/data/config
+      - backups:/data/backups
+      - rclone:/data/rclone
+      - type: bind
+        source: "${BACKUP_SOURCE_DIR:-./sources}"
+        target: /source
+        read_only: true
+    stop_grace_period: 30s
+
+volumes:
+  config:
+  backups:
+  rclone:
